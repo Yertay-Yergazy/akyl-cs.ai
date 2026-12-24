@@ -7,3 +7,6 @@ __pycache__/
 data/raw/
 data/heavy/
 data/staging/
+
+# служебное CatBoost
+catboost_info/
