@@ -1,0 +1,14 @@
+{
+  "addons": "",
+  "client_name": "SourceTV Demo",
+  "game_directory": "/data/cs2-linux-server/cs2/game/csgo",
+  "patch_version": "14167",
+  "demo_file_stamp": "PBDEMS2\u0000",
+  "server_name": "完美世界竞技平台赛事服务器",
+  "fullpackets_version": "2",
+  "allow_clientside_entities": true,
+  "allow_clientside_particles": true,
+  "map_name": "de_mirage",
+  "demo_version_name": "valve_demo_2",
+  "demo_version_guid": "8e9d71ab-04a1-4c01-bb61-acfede27c046"
+}

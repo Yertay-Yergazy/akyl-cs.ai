@@ -1,0 +1,14 @@
+{
+  "patch_version": "14170",
+  "demo_version_guid": "8e9d71ab-04a1-4c01-bb61-acfede27c046",
+  "demo_file_stamp": "PBDEMS2\u0000",
+  "game_directory": "/home/steam/cs2/game/csgo",
+  "allow_clientside_entities": true,
+  "client_name": "SourceTV Demo",
+  "server_name": "eBot :: Vivo Keyd Stars vs Bounty Hunters",
+  "map_name": "de_mirage",
+  "allow_clientside_particles": true,
+  "addons": "",
+  "fullpackets_version": "2",
+  "demo_version_name": "valve_demo_2"
+}

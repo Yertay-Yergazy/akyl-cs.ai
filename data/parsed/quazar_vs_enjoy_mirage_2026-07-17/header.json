@@ -1,0 +1,14 @@
+{
+  "allow_clientside_particles": true,
+  "map_name": "de_mirage",
+  "game_directory": "/home/palundra/cs2server-2/game/csgo",
+  "addons": "",
+  "allow_clientside_entities": true,
+  "demo_version_name": "valve_demo_2",
+  "patch_version": "14171",
+  "client_name": "SourceTV Demo",
+  "demo_file_stamp": "PBDEMS2\u0000",
+  "fullpackets_version": "2",
+  "server_name": "eBot :: ENJOY vs QUAZAR",
+  "demo_version_guid": "8e9d71ab-04a1-4c01-bb61-acfede27c046"
+}

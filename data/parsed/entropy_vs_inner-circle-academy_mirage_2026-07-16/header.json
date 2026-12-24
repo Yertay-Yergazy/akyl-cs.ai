@@ -1,0 +1,14 @@
+{
+  "demo_version_guid": "8e9d71ab-04a1-4c01-bb61-acfede27c046",
+  "server_name": "eedf0250435b3ec0fb0a4dbc750b4dfc",
+  "game_directory": "/home/dathost/cs2_linux/game/csgo",
+  "client_name": "SourceTV Demo",
+  "addons": "",
+  "map_name": "de_mirage",
+  "demo_file_stamp": "PBDEMS2\u0000",
+  "demo_version_name": "valve_demo_2",
+  "allow_clientside_particles": true,
+  "patch_version": "14170",
+  "fullpackets_version": "2",
+  "allow_clientside_entities": true
+}

@@ -1,0 +1,14 @@
+{
+  "addons": "",
+  "demo_version_guid": "8e9d71ab-04a1-4c01-bb61-acfede27c046",
+  "map_name": "de_mirage",
+  "client_name": "SourceTV Demo",
+  "fullpackets_version": "2",
+  "demo_file_stamp": "PBDEMS2\u0000",
+  "allow_clientside_particles": true,
+  "demo_version_name": "valve_demo_2",
+  "game_directory": "/home/server18572/cs2/game/csgo",
+  "allow_clientside_entities": true,
+  "server_name": "eBot :: WW vs Just Players",
+  "patch_version": "14170"
+}

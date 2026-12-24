@@ -1,0 +1,14 @@
+{
+  "allow_clientside_entities": true,
+  "demo_version_guid": "8e9d71ab-04a1-4c01-bb61-acfede27c046",
+  "allow_clientside_particles": true,
+  "patch_version": "14171",
+  "demo_version_name": "valve_demo_2",
+  "map_name": "de_mirage",
+  "game_directory": "/home/palundra/cs2server-2/game/csgo",
+  "client_name": "SourceTV Demo",
+  "fullpackets_version": "2",
+  "demo_file_stamp": "PBDEMS2\u0000",
+  "addons": "",
+  "server_name": "eBot :: ENJOY vs ARGOS"
+}

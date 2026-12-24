@@ -1,0 +1,14 @@
+{
+  "demo_version_guid": "8e9d71ab-04a1-4c01-bb61-acfede27c046",
+  "client_name": "SourceTV Demo",
+  "map_name": "de_mirage",
+  "allow_clientside_entities": true,
+  "demo_file_stamp": "PBDEMS2\u0000",
+  "addons": "",
+  "game_directory": "/home/cs6/serverfiles/game/csgo",
+  "allow_clientside_particles": true,
+  "fullpackets_version": "2",
+  "server_name": "F04-6: Villainous vs SportsBetExpert",
+  "demo_version_name": "valve_demo_2",
+  "patch_version": "14169"
+}

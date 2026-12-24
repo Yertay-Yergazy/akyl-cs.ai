@@ -1,0 +1,14 @@
+{
+  "client_name": "SourceTV Demo",
+  "demo_version_name": "valve_demo_2",
+  "fullpackets_version": "2",
+  "patch_version": "14169",
+  "allow_clientside_entities": true,
+  "addons": "",
+  "demo_file_stamp": "PBDEMS2\u0000",
+  "server_name": "Counter-Strike 2",
+  "map_name": "de_mirage",
+  "demo_version_guid": "8e9d71ab-04a1-4c01-bb61-acfede27c046",
+  "game_directory": "D:\\steamcmd\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo",
+  "allow_clientside_particles": true
+}
