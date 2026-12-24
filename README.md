@@ -9,6 +9,7 @@
 | Парсинг демок (awpy + demoparser2) | таблицы раундов, киллов, урона, гранат, покупок, бомбы |
 | Датасет | `data/dataset/snapshots.parquet`: 180 757 снапшотов (раз в секунду), 105 матчей, метка `y_ct_win` |
 | Модель `winprob_v1` | HistGradientBoosting, 30 фич. CV по матчам: AUC 0,853, logloss 0,462, калибровка хорошая |
+| Зоны карты | `map_zones.parquet`, `map_zone_grid.parquet`: 23 игровые зоны Mirage по координатам, `zone_at(x, y, z)` в `scripts/build_zones.py` (работает без ticks) |
 | Карта гранат | `utility_value.parquet`, `utility_by_buy.parquet`: как смоки и молотовы сдвигают вероятность победы по спотам и типам закупа |
 
 Подробности и замеры: `docs/perf_notes.md`. Память проекта: `CLAUDE.md`. Спеки: `cs2_parsing_spec.md`, `cs2_smoke_value_spec.md`.
@@ -62,6 +63,7 @@ consolidate.py     ->  parsed/*  +  heavy/*
 build_dataset.py   ->  dataset/snapshots.parquet
 train_model.py     ->  models/winprob_v1.joblib
 smoke_map.py       ->  dataset/utility_*.parquet
+build_zones.py     ->  dataset/map_zones.parquet, map_zone_grid.parquet
 ```
 
 - `download_demos.py`: GOTV-демки с HLTV (Mirage). Паузы между запросами не убирать, это защита.

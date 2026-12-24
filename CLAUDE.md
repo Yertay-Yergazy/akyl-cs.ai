@@ -22,6 +22,7 @@ scikit-learn 1.10.0 (HistGradientBoosting), catboost, lightgbm, xgboost, joblib.
 4. build_dataset.py: parsed + heavy/ticks -> dataset/snapshots.parquet (снапшот раз в секунду, метка y_ct_win).
 5. train_model.py -> models/winprob_v1.joblib; eval_model.py; compare_models.py (5 моделей, GroupKFold по матчам).
 6. smoke_map.py: ценность смоков/молотовов -> dataset/utility_by_buy.parquet, utility_value.parquet (нужен heavy/ticks).
+7. build_zones.py: heavy/ticks (поле place) -> dataset/map_zones.parquet (23 зоны, центры X/Y/Z) и map_zone_grid.parquet (сетка 64/64/128). zone_at(x, y, z) работает без ticks. Названия игровые, автор подтвердил, что примерно совпадают с колл-аутами. Границы вертикальных зон (Palace, Stairs, Underpass) приблизительные. Для других карт строить заново.
 Работают без демок и ticks: train_model, eval_model, compare_models.
 
 ## Данные
