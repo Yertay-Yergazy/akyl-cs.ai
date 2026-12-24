@@ -7,7 +7,8 @@ from awpy import Demo
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-RAW_DIR = Path(r"E:\softwareEnginnering\cs2-project\raw")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cs2data import RAW_DIR  # noqa: E402
 
 dem_path = Path(sys.argv[1]) if len(sys.argv) > 1 else sorted(RAW_DIR.glob("*.dem"))[0]
 print(f"parsing: {dem_path.name} ({dem_path.stat().st_size / 1e6:.0f} MB)\n")

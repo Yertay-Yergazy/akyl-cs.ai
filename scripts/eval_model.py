@@ -16,7 +16,8 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from train_model import FEATURES, MODEL_PARAMS, add_derived  # noqa: E402
 
-DATASET = Path(r"E:\softwareEnginnering\cs2-project\dataset\snapshots.parquet")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cs2data import SNAPSHOTS as DATASET  # noqa: E402
 
 
 def block(y, p, label):

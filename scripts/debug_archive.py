@@ -10,7 +10,9 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = "https://www.hltv.org"
 MATCH_ID = sys.argv[1] if len(sys.argv) > 1 else "2395905"
-DEBUG_DIR = Path(r"E:\softwareEnginnering\cs2-project\raw\_debug")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cs2data import RAW_DIR  # noqa: E402
+DEBUG_DIR = RAW_DIR / "_debug"
 SEVEN_ZIP = r"C:\Program Files\7-Zip\7z.exe"
 
 DEBUG_DIR.mkdir(parents=True, exist_ok=True)

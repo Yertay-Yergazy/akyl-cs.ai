@@ -22,7 +22,8 @@ from sklearn.model_selection import GroupKFold
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-DATASET = Path(r"E:\softwareEnginnering\cs2-project\dataset\snapshots.parquet")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cs2data import SNAPSHOTS as DATASET  # noqa: E402
 MODEL_DIR = Path(__file__).resolve().parent.parent / "models"
 
 # эффективный размер выборки — число раундов, а не снапшотов

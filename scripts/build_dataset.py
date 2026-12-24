@@ -7,7 +7,7 @@ r"""
     время, живые/хп/броня/обвес/деньги по сторонам, бомба
     -> метка: выиграли ли раунд CT.
 
-Выход: E:\softwareEnginnering\cs2-project\dataset\snapshots.parquet
+Выход: <CS2_DATA_DIR>/dataset/snapshots.parquet
 """
 
 import sys
@@ -18,8 +18,8 @@ import polars as pl
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-PARSED_DIR = Path(r"E:\softwareEnginnering\cs2-project\parsed")
-OUT_DIR = Path(r"E:\softwareEnginnering\cs2-project\dataset")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cs2data import DATASET_DIR as OUT_DIR, has_heavy, load, load_heavy, match_ids  # noqa: E402
 
 TICKRATE = 64          # GOTV
 SNAPSHOT_EVERY = 64    # раз в секунду
@@ -45,11 +45,11 @@ MID_CT = ["Connector", "SnipersNest"]
 FAR = 5000.0  # «дистанция», когда живых на стороне нет
 
 
-def site_anchors(dirs):
+def site_anchors(ids=None):
     """Координаты центров сайтов — средние точки плентов по всем матчам."""
-    plants = pl.concat([
-        pl.read_parquet(d / "bomb.parquet").filter(pl.col("event") == "plant")
-        for d in dirs])
+    plants = load("bomb").filter(pl.col("event") == "plant")
+    if ids is not None:
+        plants = plants.filter(pl.col("match_id").is_in(list(ids)))
     out = {}
     for site, x, y in (plants.group_by("bombsite")
                        .agg(pl.col("X").mean(), pl.col("Y").mean()).iter_rows()):
@@ -64,13 +64,13 @@ def smoke_ledger(match_dir):
     минус брошено (smokes) к моменту t. Подбор смоков с трупов не учитывается —
     приближение, но систематическое для обеих сторон.
     """
-    buys = (pl.read_parquet(match_dir / "purchases.parquet",
+    buys = (load("purchases", match_dir,
                             columns=["steamid", "tick", "item_name", "was_sold"])
             .filter((pl.col("item_name") == "Smoke Grenade") & ~pl.col("was_sold"))
             .sort("steamid", "tick")
             .with_columns(cum_bought=pl.col("tick").cum_count().over("steamid"))
             .select("steamid", "tick", "cum_bought"))
-    throws = (pl.read_parquet(match_dir / "smokes.parquet",
+    throws = (load("smokes", match_dir,
                               columns=["thrower_steamid", "start_tick"])
               .rename({"thrower_steamid": "steamid", "start_tick": "tick"})
               .drop_nulls()
@@ -82,11 +82,11 @@ def smoke_ledger(match_dir):
 
 
 def build_match(match_dir, anchor_a, anchor_b):
-    rounds = pl.read_parquet(match_dir / "rounds.parquet").select(
+    rounds = load("rounds", match_dir).select(
         "round_num", "freeze_end", "end", "winner", "bomb_plant", "bomb_site")
-    ticks = pl.read_parquet(match_dir / "ticks.parquet", columns=TICK_COLS)
+    ticks = load_heavy("ticks", match_dir, columns=TICK_COLS)
     buys, throws = smoke_ledger(match_dir)
-    deaths = (pl.read_parquet(match_dir / "kills.parquet",
+    deaths = (load("kills", match_dir,
                               columns=["victim_steamid", "tick"])
               .rename({"victim_steamid": "steamid", "tick": "death_tick"})
               .drop_nulls()
@@ -190,7 +190,7 @@ def build_match(match_dir, anchor_a, anchor_b):
         site_a=(pl.col("planted") & (pl.col("bomb_site") == "bombsite_a")),
         site_b=(pl.col("planted") & (pl.col("bomb_site") == "bombsite_b")),
         y_ct_win=(pl.col("winner") == "ct"),
-        match_id=pl.lit(match_dir.name),
+        match_id=pl.lit(match_dir),
     ).drop("freeze_end", "end", "bomb_plant", "bomb_site", "winner")
 
     # аномалии (техпаузы посреди раунда: время уходит далеко в минус) — выбрасываем,
@@ -223,9 +223,10 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     parts = []
     t0 = time.time()
-    dirs = [d for d in sorted(PARSED_DIR.iterdir())
-            if d.is_dir() and (d / "_SUCCESS").exists()]
-    anchor_a, anchor_b = site_anchors(dirs)
+    all_ids = match_ids()
+    anchor_a, anchor_b = site_anchors(all_ids)
+    dirs = [m for m in all_ids if has_heavy(m)]
+    print(f"матчей с ticks: {len(dirs)} из {len(all_ids)}")
     print(f"site anchors: A=({anchor_a[0]:.0f},{anchor_a[1]:.0f}) "
           f"B=({anchor_b[0]:.0f},{anchor_b[1]:.0f})")
     for d in dirs:
@@ -234,9 +235,9 @@ def main():
         bad = part.filter((pl.col("alive_ct") > 5) | (pl.col("alive_t") > 5)
                           | (pl.col("time_left_s") < -10))
         if bad.height:
-            print(f"  ! {d.name}: {bad.height} подозрительных снапшотов")
+            print(f"  ! {d}: {bad.height} подозрительных снапшотов")
         parts.append(part)
-        print(f"{d.name}: {part.height} snapshots, "
+        print(f"{d}: {part.height} snapshots, "
               f"{part['round_num'].n_unique()} rounds")
 
     ds = pl.concat(parts)

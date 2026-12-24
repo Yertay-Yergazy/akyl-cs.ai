@@ -30,7 +30,8 @@ BASE = "https://www.hltv.org"
 # когда заголовки дат уходят раньше MIN_YEAR.
 RESULTS_URL = BASE + "/results?map=de_mirage"
 MIN_YEAR = 2026
-RAW_DIR = Path(r"E:\softwareEnginnering\cs2-project\raw")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cs2data import RAW_DIR  # noqa: E402
 TMP_DIR = RAW_DIR / "_tmp"
 MANIFEST = RAW_DIR / "downloaded.json"
 SEVEN_ZIP = r"C:\Program Files\7-Zip\7z.exe"

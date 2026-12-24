@@ -42,8 +42,7 @@ warnings.filterwarnings("ignore", message="Sortedness of columns")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from train_model import FEATURES, MODEL_DIR, add_derived  # noqa: E402
 
-PARSED = Path(r"E:\softwareEnginnering\cs2-project\parsed")
-DATASET = Path(r"E:\softwareEnginnering\cs2-project\dataset\snapshots.parquet")
+from cs2data import SNAPSHOTS as DATASET, has_heavy, load, load_heavy, match_ids  # noqa: E402
 OUT = DATASET.parent / "utility_value.parquet"
 TICKRATE = 64
 
@@ -90,8 +89,8 @@ def buy_types(ds):
 def place_centroids(dirs, sample=12):
     """Центры зон карты (X,Y,Z) — для человеческих подписей спотов."""
     parts = []
-    for d in dirs[:sample]:
-        parts.append(pl.read_parquet(d / "ticks.parquet",
+    for d in [m for m in dirs if has_heavy(m)][:sample]:
+        parts.append(load_heavy("ticks", d,
                                      columns=["place", "X", "Y", "Z"]))
     t = pl.concat(parts).drop_nulls().filter(pl.col("place") != "")
     return (t.group_by("place")
@@ -109,12 +108,10 @@ def collect_events(dirs, filename):
     hmax = max(HORIZONS)
     parts = []
     for d in dirs:
-        path = d / filename
-        if not path.exists():
-            continue
-        rounds = pl.read_parquet(d / "rounds.parquet").select(
+        tname = filename.split(".")[0]
+        rounds = load("rounds", d).select(
             "round_num", "freeze_end", "bomb_plant")
-        ev = (pl.read_parquet(path,
+        ev = (load(tname, d,
                               columns=["round_num", "start_tick", "X", "Y", "Z",
                                        "thrower_side"])
               .drop_nulls()
@@ -125,9 +122,9 @@ def collect_events(dirs, filename):
                   plant_sec=pl.when(pl.col("bomb_plant").is_not_null())
                   .then((pl.col("bomb_plant") - pl.col("freeze_end")) / TICKRATE)
                   .otherwise(None),
-                  match_id=pl.lit(d.name))
+                  match_id=pl.lit(d))
               .filter((pl.col("sec") >= 0) & (pl.col("sec") <= 115)))
-        kills = (pl.read_parquet(d / "kills.parquet",
+        kills = (load("kills", d,
                                  columns=["round_num", "tick"])
                  .join(rounds.select("round_num", "freeze_end"), on="round_num")
                  .with_columns(
@@ -319,7 +316,7 @@ def summarize(ev, util, side, buy_rows, spot_rows):
 
 
 def main():
-    dirs = [d for d in sorted(PARSED.iterdir()) if (d / "_SUCCESS").exists()]
+    dirs = match_ids()
     print(f"матчей: {len(dirs)}")
 
     bundle = joblib.load(MODEL_DIR / "winprob_v1.joblib")

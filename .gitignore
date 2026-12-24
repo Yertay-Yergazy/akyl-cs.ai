@@ -2,3 +2,8 @@ venv/
 __pycache__/
 *.pyc
 .env
+
+# тяжёлые и воспроизводимые данные (см. scripts/cs2data.py)
+data/raw/
+data/heavy/
+data/staging/

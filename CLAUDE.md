@@ -66,3 +66,14 @@ awpy 2.0.2 (надстройка) над demoparser2 (ядро на Rust, отк
   Без ticks не пересобрать build_dataset.py и place_centroids в smoke_map.py. Сырые демки (207 шт, 69 ГБ) тоже вне репо.
 - Пути в scripts/ всё ещё зашиты на E:\...; для работы из репо их надо переключить на data/ (ещё не сделано).
 - Не копировать ticks/grenades в git без LFS (лимит GitHub 100 МБ на файл, история не чистится).
+
+## Структура данных (обновлено 2026-12-25) — заменяет блок "Данные в репо" выше
+Пути задаёт scripts/cs2data.py. Корень: CS2_DATA_DIR (по умолчанию <репо>/data). Отдельно: CS2_RAW_DIR, CS2_HEAVY_DIR, CS2_STAGING_DIR.
+- data/dataset/: snapshots.parquet, utility_by_buy.parquet, utility_value.parquet
+- data/parsed/ (в git, ~11 МБ, колонка match_id во всех): match/{matches,rounds,bomb}, combat/{kills,damages,shots}, economy/purchases, utility/{smokes,infernos}
+- data/logs/parse_log.txt
+- Вне git: data/raw/ (.dem), data/heavy/{ticks,grenades}/<match_id>.parquet (878 МБ), data/staging/<match_id>/ (вывод parse_batch)
+- Поток: download_demos -> raw; parse_batch -> staging; consolidate.py -> parsed/* + heavy/*; build_dataset -> snapshots; train_model -> models; smoke_map -> utility_*.
+- Копия heavy на этой машине: C:\Users\ertai\perf-out\heavy (export CS2_HEAVY_DIR=...).
+- Проверено: build_dataset даёт тот же снапшот (180757 строк), train_model тот же CV (AUC 0.8526), smoke_map те же числа.
+- requirements.txt: добавлены scikit-learn 1.10.0, lightgbm, xgboost, catboost, joblib, threadpoolctl; demoparser2 0.42.2. models/winprob_v1.joblib переобучен под sklearn 1.10.0.

@@ -24,9 +24,9 @@ from awpy import Demo
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-RAW_DIR = Path(r"E:\softwareEnginnering\cs2-project\raw")
-PARSED_DIR = Path(r"E:\softwareEnginnering\cs2-project\parsed")
-LOG_FILE = PARSED_DIR / "parse_log.txt"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cs2data import LOG_DIR, RAW_DIR, STAGING_DIR  # noqa: E402
+LOG_FILE = LOG_DIR / "parse_log.txt"
 
 TABLES = ["rounds", "kills", "damages", "ticks", "grenades",
           "bomb", "smokes", "infernos", "shots"]
@@ -95,13 +95,14 @@ def main():
     ap.add_argument("--one", help="служебный режим: распарсить одну демку (дочерний процесс)")
     args = ap.parse_args()
 
-    PARSED_DIR.mkdir(parents=True, exist_ok=True)
+    STAGING_DIR.mkdir(parents=True, exist_ok=True)
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
 
     if args.one:
         # дочерний режим: парсим одну демку, любые падения (включая жёсткие
         # креши нативного парсера) остаются в этом процессе
         dem_path = Path(args.one)
-        out_dir = PARSED_DIR / dem_path.stem
+        out_dir = STAGING_DIR / dem_path.stem
         t0 = time.time()
         shapes = parse_one(dem_path, out_dir)
         (out_dir / "_SUCCESS").touch()
@@ -116,7 +117,7 @@ def main():
     columns_signature = {}   # таблица -> {подпись колонок: [демки]} для проверки консистентности
 
     for dem_path in dems:
-        out_dir = PARSED_DIR / dem_path.stem
+        out_dir = STAGING_DIR / dem_path.stem
         if not args.force and (out_dir / "_SUCCESS").exists():
             skipped += 1
             continue
@@ -154,7 +155,7 @@ def main():
     log("--- column consistency check ---")
     for name in ALL_TABLES:
         sigs = {}
-        for out_dir in sorted(PARSED_DIR.iterdir()):
+        for out_dir in sorted(STAGING_DIR.iterdir()):
             pq = out_dir / f"{name}.parquet"
             if pq.exists():
                 # порядок колонок может гулять между демками — сравниваем множество (имя, тип)
